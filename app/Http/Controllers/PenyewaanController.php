@@ -87,6 +87,10 @@ class PenyewaanController extends Controller
 
                 $kamar = Kamar::whereKey($sewa->id_kamar)->lockForUpdate()->firstOrFail();
 
+                if ($kamar->status !== 'kosong') {
+                    throw new RuntimeException('Kamar sudah terisi. Booking ini tidak dapat disetujui.');
+                }
+
                 $sewa->update(['status_sewa' => 'Aktif']);
                 $kamar->update(['status' => 'terisi']);
 

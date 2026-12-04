@@ -22,6 +22,7 @@ class KamarSeeder extends Seeder
                 'lantai' => 'Lantai 1',
                 'harga' => 800000,
                 'status' => 'kosong',
+                'foto_kamar' => 'images/kamar-melati.jpg',
             ],
             [
                 'id_kamar' => 'K002',
@@ -30,6 +31,7 @@ class KamarSeeder extends Seeder
                 'lantai' => 'Lantai 1',
                 'harga' => 600000,
                 'status' => 'kosong',
+                'foto_kamar' => 'images/kamar-mawar.jpg',
             ],
             [
                 'id_kamar' => 'K003',
@@ -38,14 +40,19 @@ class KamarSeeder extends Seeder
                 'lantai' => 'Lantai 2',
                 'harga' => 900000,
                 'status' => 'terisi',
+                'foto_kamar' => 'images/kamar-anggrek.jpg',
             ],
         ];
 
         foreach ($rooms as $room) {
             $kamar = Kamar::firstOrCreate(
                 ['id_kamar' => $room['id_kamar']],
-                $room + ['foto_kamar' => 'default_room.jpg']
+                $room
             );
+
+            if ($kamar->foto_kamar === 'default_room.jpg') {
+                $kamar->update(['foto_kamar' => $room['foto_kamar']]);
+            }
 
             foreach (default_inventory() as $item) {
                 Inventaris::firstOrCreate(

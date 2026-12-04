@@ -27,6 +27,10 @@ if (! function_exists('room_image')) {
             return asset('images/default_room.jpg');
         }
 
+        if (str_starts_with($path, 'images/')) {
+            return asset($path);
+        }
+
         return asset('storage/'.ltrim($path, '/'));
     }
 }

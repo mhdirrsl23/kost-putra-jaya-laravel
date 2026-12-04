@@ -18,9 +18,6 @@
                 <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}#kontak">Kontak</a></li>
                 <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
                     @auth
-                        <a class="btn btn-outline-custom px-4 me-2" href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('penghuni.dashboard') }}">
-                            <i class="bi bi-speedometer2 me-1"></i>{{ auth()->user()->username }}
-                        </a>
                         <button type="button" id="navLogoutBtn" class="btn btn-danger px-4" onclick="handleLogout()">Keluar</button>
                         <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                             @csrf

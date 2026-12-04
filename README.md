@@ -1,12 +1,12 @@
-# Kost Putra Jaya — Sistem Manajemen Kos (Laravel 12)
+# Kost Putra Jaya — Sistem Manajemen Kos (Laravel 13)
 
-Aplikasi hasil migrasi dari proyek PHP native (`index.php` + 15 endpoint `api/*.php`) ke **Laravel 12** dengan **Blade + Bootstrap 5.3 CDN + Bootstrap Icons + font Poppins**. Tidak memakai Breeze/Jetstream/Tailwind/Vite dan tidak memerlukan Node.js.
+Aplikasi hasil migrasi dari proyek PHP native (`index.php` + 15 endpoint `api/*.php`) ke **Laravel 13** dengan **Blade + Bootstrap 5.3 CDN + Bootstrap Icons + font Poppins**. Tidak memakai Breeze/Jetstream/Tailwind/Vite dan tidak memerlukan Node.js.
 
 Tampilan, alur bisnis, nama tabel/kolom, enum, warna utama (`#0049a9`), serta teks landing page dipertahankan dari proyek asli. Password kini disimpan sebagai hash, autentikasi memakai session Laravel, dan seluruh data (kamar, penghuni, tagihan, transaksi, keluhan, pengumuman) tersimpan di database.
 
 ## Prasyarat
 
-- PHP 8.2 atau lebih baru (diuji pada PHP 8.5)
+- PHP 8.3 atau lebih baru (diuji pada PHP 8.5)
 - Composer
 - MySQL 8
 - Ekstensi PHP: `pdo_mysql`, `fileinfo`, `gd`, `mbstring`, `zip`

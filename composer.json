@@ -2,13 +2,13 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "kost-putra-jaya/app",
     "type": "project",
-    "description": "Sistem Manajemen Kost Putra Jaya (migrasi PHP native ke Laravel 12).",
+    "description": "Sistem Manajemen Kost Putra Jaya (migrasi PHP native ke Laravel 13).",
     "keywords": ["laravel", "kost", "manajemen-kos"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
-        "laravel/framework": "^12.0",
-        "laravel/tinker": "^2.10.1"
+        "php": "^8.3",
+        "laravel/framework": "^13.0",
+        "laravel/tinker": "^3.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -17,7 +17,7 @@
         "laravel/sail": "^1.41",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
-        "phpunit/phpunit": "^11.5.50"
+        "phpunit/phpunit": "^12.5"
     },
     "autoload": {
         "psr-4": {

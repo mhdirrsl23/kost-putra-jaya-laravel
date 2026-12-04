@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "kost-putra-jaya/app",
     "type": "project",
-    "description": "Sistem Manajemen Kost Putra Jaya (migrasi PHP native ke Laravel 13).",
+    "description": "Sistem Manajemen Kost Putra Jaya.",
     "keywords": ["laravel", "kost", "manajemen-kos"],
     "license": "MIT",
     "require": {

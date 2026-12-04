@@ -1,8 +1,80 @@
-# Kost Putra Jaya — Sistem Manajemen Kos (Laravel 13)
+# Kost Putra Jaya — Sistem Manajemen Kos
 
-Aplikasi hasil migrasi dari proyek PHP native (`index.php` + 15 endpoint `api/*.php`) ke **Laravel 13** dengan **Blade + Bootstrap 5.3 CDN + Bootstrap Icons + font Poppins**. Tidak memakai Breeze/Jetstream/Tailwind/Vite dan tidak memerlukan Node.js.
+Aplikasi web untuk mengelola operasional kos secara terpusat: data kamar, booking, tagihan bulanan, pembayaran, keluhan, pengumuman, dan laporan keuangan. Aplikasi memiliki dua peran pengguna, yaitu admin/pengelola dan penghuni.
 
-Tampilan, alur bisnis, nama tabel/kolom, enum, warna utama (`#0049a9`), serta teks landing page dipertahankan dari proyek asli. Password kini disimpan sebagai hash, autentikasi memakai session Laravel, dan seluruh data (kamar, penghuni, tagihan, transaksi, keluhan, pengumuman) tersimpan di database.
+## Fitur Utama
+
+### Landing Page
+
+- Hero dan pencarian kamar.
+- Filter kamar berdasarkan tipe AC/Non AC, kata kunci, dan harga maksimal.
+- Modal detail kamar, foto kamar, dan formulir booking.
+- Pengumuman dan tata tertib kos.
+
+### Autentikasi dan Hak Akses
+
+- Login menggunakan username dan password.
+- Registrasi penghuni dengan verifikasi kode kamar dan nomor HP yang terdaftar pada sewa aktif.
+- Logout dan proteksi halaman menggunakan session Laravel.
+- Middleware role untuk memisahkan akses admin dan penghuni.
+
+### Admin/Pengelola
+
+- Manajemen kamar beserta foto dan inventaris.
+- Validasi atau penolakan booking.
+- Generate tagihan bulanan untuk seluruh sewa aktif.
+- Validasi atau penolakan bukti pembayaran.
+- Checkout penghuni dan aktivasi kembali sewa berstatus sanksi.
+- Laporan keuangan: pemasukan, pengeluaran, dan saldo.
+- Pengelolaan keluhan dan pengumuman.
+
+### Penghuni
+
+- Melihat profil dan detail sewa aktif.
+- Melihat tagihan bulanan.
+- Mengunggah bukti pembayaran.
+- Mengajukan keluhan dan melihat riwayatnya.
+
+## Teknologi
+
+| Komponen | Teknologi |
+|---|---|
+| Framework | Laravel 13 |
+| Bahasa | PHP 8.3+ |
+| Database | MySQL 8 |
+| Template | Blade |
+| UI | Bootstrap 5.3, Bootstrap Icons, font Poppins (CDN) |
+| Interaksi | JavaScript Fetch API |
+| Pengujian | PHPUnit 12 |
+
+Aset frontend dimuat melalui CDN, sehingga tidak memerlukan Node.js atau proses build Vite.
+
+## Konsep Laravel yang Diterapkan
+
+- Routing dan route model binding.
+- Controller untuk memisahkan logika halaman dan aksi.
+- Eloquent ORM beserta relasi antar-model.
+- Migration dan seeder untuk struktur serta data awal.
+- Blade layout dan partial.
+- Validasi request di sisi server.
+- Autentikasi berbasis session dan middleware role.
+- Penyimpanan file upload pada disk `public`.
+- Respons JSON untuk interaksi AJAX.
+- Feature test menggunakan PHPUnit.
+
+## Struktur Database
+
+| Tabel | Fungsi | Relasi Utama |
+|---|---|---|
+| `users` | Akun login admin dan penghuni | Satu user dapat memiliki satu data penghuni |
+| `kamar` | Data kamar, harga, status, dan foto | Memiliki banyak inventaris dan penyewaan |
+| `penghuni` | Data identitas penghuni | Milik satu user, memiliki banyak penyewaan |
+| `penyewaan` | Data booking/sewa kamar | Milik satu penghuni dan satu kamar, memiliki banyak tagihan dan keluhan |
+| `tagihan` | Tagihan bulanan | Milik satu penyewaan, memiliki satu transaksi |
+| `transaksi` | Pemasukan dan pengeluaran | Terhubung ke tagihan dan penyewaan |
+| `keluhan` | Keluhan penghuni | Milik satu penyewaan |
+| `pengumuman` | Informasi dari pengelola | Berdiri sendiri |
+| `inventaris` | Barang dan kondisi inventaris kamar | Milik satu kamar |
 
 ## Prasyarat
 
@@ -11,10 +83,11 @@ Tampilan, alur bisnis, nama tabel/kolom, enum, warna utama (`#0049a9`), serta te
 - MySQL 8
 - Ekstensi PHP: `pdo_mysql`, `fileinfo`, `gd`, `mbstring`, `zip`
 
-## Cara Menjalankan
+## Instalasi dan Menjalankan
 
 ```bash
-# 1. Masuk ke folder proyek
+# 1. Clone repository
+git clone https://github.com/mhdirrsl23/kost-putra-jaya-laravel.git
 cd kost-putra-jaya-laravel
 
 # 2. Install dependency
@@ -46,12 +119,6 @@ php artisan serve
 
 Buka `http://127.0.0.1:8000`.
 
-## Pengujian
-
-```bash
-php artisan test
-```
-
 ## Akun Demo
 
 | Peran | Username | Password | Keterangan |
@@ -61,11 +128,30 @@ php artisan test
 
 > **Peringatan:** segera ganti password akun demo setelah aplikasi dipasang, terutama jika dipakai di lingkungan selain lokal.
 
-## Fitur Utama
+## Pengujian
 
-- Landing page: hero + pencarian, tentang, kontak, daftar kamar dengan filter AC/Non AC + pencarian + harga maksimal, modal detail kamar, booking, pengumuman, dan tata tertib 9 butir.
-- Auth: login username + password, register penghuni dengan verifikasi kode kamar + no HP sewa aktif, logout, middleware peran `admin`/`penghuni`.
-- Admin: manajemen kamar + inventaris, validasi booking, validasi/tolak pembayaran, generate tagihan bulanan, laporan keuangan dengan pemisahan pemasukan/pengeluaran/saldo, tambah pengeluaran, keluhan + ubah status, kelola pengumuman.
-- Penghuni: profil sewa, tagihan miliknya + upload bukti bayar, ajukan keluhan + riwayat keluhan.
-- Sanksi tunggakan dijalankan lewat Artisan command (tanpa menghapus data otomatis).
-- Upload gambar tervalidasi (jpg/jpeg/png, maksimal 2 MB) dan disimpan di disk `public`.
+```bash
+php artisan test
+```
+
+Pengujian mencakup autentikasi, pembatasan akses berdasarkan role, landing page, dan validasi booking.
+
+## Struktur Direktori
+
+| Path | Keterangan |
+|---|---|
+| `app/Http/Controllers` | Controller untuk halaman dan aksi aplikasi |
+| `app/Models` | Model Eloquent dan relasi antar-tabel |
+| `database/migrations` | Struktur tabel database |
+| `database/seeders` | Data awal kamar, user, dan penghuni |
+| `resources/views` | Template Blade untuk landing, admin, dan penghuni |
+| `routes/web.php` | Definisi route aplikasi |
+| `public/js/app.js` | Interaksi JavaScript dan AJAX |
+| `tests/Feature` | Feature test aplikasi |
+
+## Catatan Keamanan
+
+- Password disimpan sebagai hash, bukan teks biasa.
+- Form menggunakan proteksi CSRF dari Laravel.
+- Upload file divalidasi berdasarkan tipe dan ukuran.
+- File upload disimpan di disk `public` dan diakses melalui symbolic link.

@@ -39,7 +39,7 @@
                     <h5 class="text-primary-custom fw-bold text-uppercase ls-1 mb-2">Tentang Kami</h5>
                     <h2 class="fw-bold mb-4 text-dark">Hunian Nyaman, Aman, dan Strategis</h2>
                     <p class="text-muted mb-5 leading-relaxed">
-                        Griya Sejahtera Residence hadir sebagai solusi hunian kost modern yang mengutamakan kenyamanan dan keamanan penghuni.
+                        Kost Putra Jaya hadir sebagai solusi hunian kost modern yang mengutamakan kenyamanan dan keamanan penghuni.
                         Berlokasi strategis di pusat kota, kami menyediakan fasilitas lengkap untuk mendukung produktivitas mahasiswa dan karyawan profesional.
                     </p>
 

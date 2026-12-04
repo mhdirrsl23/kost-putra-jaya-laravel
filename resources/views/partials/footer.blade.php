@@ -25,7 +25,7 @@
             </div>
         </div>
         <div class="text-center pt-4 mt-4 border-top text-muted" style="font-size: 0.75rem;">
-            © 2025 Griya Sejahtera Residence. All rights reserved.
+            © 2026 Kost Putra Jaya. All rights reserved.
         </div>
     </div>
 </footer>

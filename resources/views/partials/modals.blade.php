@@ -170,7 +170,7 @@
             <form id="payBillForm" method="POST" action="#" enctype="multipart/form-data">
                 @csrf
                 <div class="alert alert-warning small">
-                    Silahkan transfer ke <b>BCA 1234567890</b> a.n Griya Sejahtera
+                    Silahkan transfer ke <b>BCA 1234567890</b> a.n Kost Putra Jaya
                 </div>
                 <div class="mb-3">
                     <label class="form-label small fw-bold">Bulan Tagihan</label>

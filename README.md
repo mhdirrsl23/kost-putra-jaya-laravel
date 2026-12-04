@@ -46,18 +46,6 @@ php artisan serve
 
 Buka `http://127.0.0.1:8000`.
 
-Untuk menjalankan pengecekan tunggakan otomatis setiap hari pukul 00.05:
-
-```bash
-php artisan schedule:work
-```
-
-Perintah dapat juga dijalankan manual:
-
-```bash
-php artisan kost:cek-tunggakan
-```
-
 ## Pengujian
 
 ```bash
